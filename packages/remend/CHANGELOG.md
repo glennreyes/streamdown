@@ -1,5 +1,12 @@
 # remend
 
+## 1.5.3
+
+### Patch Changes
+
+- 91c047d: Keep bold, italic and strikethrough around a bare URL followed by CJK punctuation. `**https://example.com/**、続き` now links to `https://example.com/` in bold instead of linking to `https://example.com/**` with the asterisks showing, and `~https://example.com/~、続き` is struck through unless `singleTilde` is `false`. remend gets an opt-in `cjkAutolinkBoundary` option that ends bare URLs at the same CJK punctuation, which Streamdown turns on with `plugins.cjk`, so streaming no longer adds a closing `**` that turns the rest of the text bold. Without the option remend follows GFM and keeps URLs going past CJK punctuation.
+- 034e965: Make the link URL mask end each destination where `findLinkClose` does, so emphasis delimiters after a nested `(` in a link URL (like Wikipedia's `List_of_The_Office_(American_TV_series)_episodes`) no longer get stray closers appended.
+
 ## 1.5.2
 
 ### Patch Changes
